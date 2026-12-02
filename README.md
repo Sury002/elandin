@@ -14,9 +14,17 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Publish with GitHub Pages
 
-1. Create a GitHub repository and push these files to its `main` branch.
-2. In the repository, open **Settings → Pages** and choose **Deploy from a branch**, `main`, and `/ (root)`.
-3. After Pages provides the site URL, add the purchased domain in the **Custom domain** field in Pages settings.
-4. At the domain registrar, add the DNS records GitHub Pages lists for that domain. DNS settings depend on whether the domain is an apex domain or a subdomain.
+The included GitHub Actions workflow deploys the site whenever `main` is updated. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+
+The custom domain is set to `elandin.in` in `CNAME`. Add the domain in **Settings → Pages → Custom domain** as well; the file alone does not update that setting. At your DNS provider, point the apex (`@`) to GitHub Pages with these A records:
+
+```text
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+DNS changes can take up to 24 hours to propagate. After DNS resolves and Pages issues a certificate, enable **Enforce HTTPS** in Pages settings.
 
 No build step is required. For a real store, connect a commerce platform and payment provider before accepting orders.
