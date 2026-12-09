@@ -1,30 +1,41 @@
-# Common Table
+# Elandin
 
-A small, responsive demo storefront for home and kitchen accessories. Built with plain HTML, CSS, and JavaScript, so it can be hosted as a static site on GitHub Pages.
+A responsive home and kitchen storefront. The logo, theme, page copy, collection categories, sample products, photos, prices, and variants are configured in one file: `store-config.js`.
 
-## Run locally
+## Change the brand
 
-Open `index.html` in a browser, or serve this folder with any static file server.
+In `store-config.js`, edit the `brand` object:
 
-## Demo behavior
+- `logo`: set this to a logo image path or URL. Leave it as an empty string to show the text wordmark.
+- `colors`: change the site's palette.
+- The announcement, hero, introduction, story, collection, and newsletter copy can all be edited there.
+- `heroImage` and `storyImage` control the large editorial photos.
 
-- Product category filters and price sorting
-- Search, add-to-bag, quantity changes, and a cart saved in browser storage
-- Demo checkout and newsletter feedback only; no orders, payments, or email subscriptions are processed
+For a local logo, add the image to the project (for example, `assets/elandin-logo.svg`) and set `logo: "assets/elandin-logo.svg"`.
 
-## Publish with GitHub Pages
+## Change products
 
-The included GitHub Actions workflow deploys the site whenever `main` is updated. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+Each item in `products` in `store-config.js` has:
 
-The custom domain is set to `elandin.in` in `CNAME`. Add the domain in **Settings → Pages → Custom domain** as well; the file alone does not update that setting. At your DNS provider, point the apex (`@`) to GitHub Pages with these A records:
+- `id`: unique stable identifier.
+- `name`, `detail`, `description`, `material`, and `dimensions`.
+- `category`: must match a category ID in the `categories` list.
+- `price`: sample price in the configured currency.
+- `photos`: one or more `{ src, alt }` entries. The first photo is used on collection cards; all photos appear in the quick view.
+- `variants`: option records with an ID, display label, price, and sample stock count.
+- `tag`: optional product badge.
 
-```text
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
-```
+Add or remove product records and the collection filters and cards update automatically. Product options are selected in the quick view; the cart keeps separate lines for each selected option. Change `brand.currency` and `brand.locale` if you want another currency format.
 
-DNS changes can take up to 24 hours to propagate. After DNS resolves and Pages issues a certificate, enable **Enforce HTTPS** in Pages settings.
+## Preview behavior and launch connections
 
-No build step is required. For a real store, connect a commerce platform and payment provider before accepting orders.
+The current catalogue is mock content. Product names, photos, descriptions, stock, and prices must be replaced with Elandin's real details before taking orders.
+
+The cart and favourites save only in the visitor's current browser. There is no shared inventory, admin panel, checkout, payment processing, order storage, or connected mailing list in this static preview. The checkout button is disabled until a commerce integration is built. `setup.checkoutConnected` and `setup.newsletterConnected` are status flags for the interface; setting them to `true` does not create those integrations.
+
+A production shop needs a commerce service for catalog management, stock, customer orders, payment methods, tax and delivery rules. Add the final shipping, returns, privacy, and terms pages before opening checkout.
+
+## Run and host
+
+Open `index.html` locally, or serve this folder with any static file server. On Netlify, use the project root as the publish directory; no build command is needed for this plain HTML/CSS/JavaScript preview.
+
