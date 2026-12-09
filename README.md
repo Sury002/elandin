@@ -8,8 +8,9 @@ In `store-config.js`, edit the `brand` object:
 
 - `logo`: set this to a logo image path or URL. Leave it as an empty string to show the text wordmark.
 - `colors`: change the site's palette.
-- The announcement, hero, introduction, story, collection, and newsletter copy can all be edited there.
-- `heroImage` and `storyImage` control the large editorial photos.
+- The announcement, hero, introduction, category heading, story, values, collection, newsletter, and footer copy can all be edited there.
+- `heroImage` and `storyImage` control the large editorial photos; the color fields set the full site palette.
+- `values` controls the three editorial story cards shown below the collection.
 
 For a local logo, add the image to the project (for example, `assets/elandin-logo.svg`) and set `logo: "assets/elandin-logo.svg"`.
 
@@ -25,7 +26,7 @@ Each item in `products` in `store-config.js` has:
 - `variants`: option records with an ID, display label, price, and sample stock count.
 - `tag`: optional product badge.
 
-Add or remove product records and the collection filters and cards update automatically. Product options are selected in the quick view; the cart keeps separate lines for each selected option. Change `brand.currency` and `brand.locale` if you want another currency format.
+Add or remove product records and the collection filters, category tiles, and cards update automatically. Each category has a `label`, `title`, `copy`, `image`, and `imageAlt`. Product options are selected in the quick view; the cart keeps separate lines for each selected option. Change `brand.currency` and `brand.locale` if you want another currency format.
 
 ## Preview behavior and launch connections
 

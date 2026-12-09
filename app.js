@@ -69,17 +69,27 @@
     setText(".hero-copy > p:not(.eyebrow)", brand.heroCopy);
     $(".hero-image").src = brand.heroImage;
     $(".hero-image").alt = brand.heroImageAlt || "";
+    setText(".hero-caption span:first-child", brand.heroCaptionLeft);
+    setText(".hero-caption span:last-child", brand.heroCaptionRight);
     setText(".intro .eyebrow", brand.introEyebrow);
     $(".intro h2").innerHTML = brand.introTitle;
     setText(".intro-copy", brand.introCopy);
-    $(".material-image img").src = brand.storyImage;
-    $(".material-image img").alt = brand.storyImageAlt || "";
-    $(".material-copy h2").innerHTML = brand.storyTitle;
-    setText(".material-copy > p:not(.eyebrow)", brand.storyCopy);
-    setText(".section-heading .eyebrow", brand.collectionEyebrow);
-    setText(".section-heading h2", brand.collectionTitle);
+    setText(".category-heading .eyebrow", brand.categoryEyebrow);
+    setText(".category-heading h2", brand.categoryTitle);
+    $(".editorial-image img").src = brand.storyImage;
+    $(".editorial-image img").alt = brand.storyImageAlt || "";
+    setText(".editorial-copy .eyebrow", brand.storyEyebrow);
+    $(".editorial-copy h2").innerHTML = brand.storyTitle;
+    setText(".editorial-copy > p:not(.eyebrow)", brand.storyCopy);
+    setText(".shop-section .section-heading .eyebrow", brand.collectionEyebrow);
+    setText(".shop-section .section-heading h2", brand.collectionTitle);
     setText(".preview-notice", brand.previewNotice);
-    setText(".newsletter h2", brand.newsletterHeading.replace(/<br\s*\/?\s*>/g, " "));
+    setText(".values-heading .eyebrow", brand.valuesEyebrow);
+    $(".values-heading h2").innerHTML = brand.valuesTitle;
+    setText(".newsletter .eyebrow", brand.newsletterEyebrow);
+    $(".newsletter h2").innerHTML = brand.newsletterHeading;
+    setText(".newsletter-copy > p", brand.newsletterCopy);
+    setText(".footer-description", brand.footerTagline);
     setText(".footer-bottom .copyright-name", brand.name);
     $("#year").textContent = new Date().getFullYear();
     const setup = config.setup || {};
@@ -112,6 +122,19 @@
       const count = category.id === "all" ? products.length : products.filter(product => product.category === category.id).length;
       return `<button class="filter ${activeFilter === category.id ? "active" : ""}" data-filter="${category.id}" aria-pressed="${activeFilter === category.id}">${category.label}<span>${String(count).padStart(2,"0")}</span></button>`;
     }).join("");
+  }
+
+  function renderCategoryCards() {
+    $("#category-cards").innerHTML = (config.categories || []).map((category,index) => `
+      <button class="category-card category-card-${index + 1}" data-category="${category.id}" aria-label="Shop ${category.label}">
+        <span class="category-photo"><img src="${category.image}" alt="${category.imageAlt || category.label}" loading="lazy"></span>
+        <span class="category-card-copy"><span class="category-card-title">${category.title || category.label}</span><span class="category-card-description">${category.copy || "A considered edit for your home."}</span><span class="category-card-link">Explore ${category.label} <b>↗</b></span></span>
+      </button>`).join("");
+  }
+
+  function renderValues() {
+    $("#values-grid").innerHTML = (brand.values || []).map(value => `
+      <article class="value-card"><span class="value-number">${value.number}</span><h3>${value.title}</h3><p>${value.copy}</p></article>`).join("");
   }
 
   function renderProducts() {
@@ -265,6 +288,15 @@
     renderProducts();
   });
 
+  $("#category-cards").addEventListener("click",event => {
+    const card = event.target.closest("[data-category]");
+    if (!card) return;
+    activeFilter = card.dataset.category;
+    renderFilters();
+    renderProducts();
+    $("#shop").scrollIntoView({behavior:"smooth"});
+  });
+
   $("#sort").addEventListener("change",renderProducts);
   grid.addEventListener("click",event => {
     const quick = event.target.closest("[data-quick]");
@@ -365,6 +397,8 @@
   });
 
   applyBrand();
+  renderCategoryCards();
+  renderValues();
   renderFilters();
   renderProducts();
   renderCart();
